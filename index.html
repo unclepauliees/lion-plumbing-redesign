@@ -315,10 +315,16 @@
     .hero__bg {
       position: absolute;
       inset: 0;
-      background-image: url('https://picsum.photos/seed/miamihospitalbuilding/1920/1080');
-      background-size: cover;
-      background-position: center 35%;
       z-index: 0;
+      overflow: hidden;
+    }
+    .hero__bg video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
     .hero__overlay {
       position: absolute;
@@ -970,7 +976,18 @@
      ============================================================ -->
 <main id="main">
 <section class="hero" aria-label="Hero">
-  <div class="hero__bg" role="presentation"></div>
+  <div class="hero__bg">
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      aria-hidden="true"
+      poster="https://assets.mixkit.co/videos/23790/23790-thumb-360-0.jpg"
+    >
+      <source src="https://assets.mixkit.co/videos/23790/23790-720.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="hero__overlay" role="presentation"></div>
   <div class="hero__content container">
     <p class="hero__eyebrow">South Florida's healthcare plumbing specialists</p>
