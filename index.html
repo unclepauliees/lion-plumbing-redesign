@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lion Plumbing Med — Hospital-Grade Plumbing, South Florida</title>
+  <meta name="description" content="16+ years of specialized hospital plumbing and medical gas services across Miami-Dade, Broward, and Palm Beach counties. ICRA-certified, master plumber-led, available 24/7.">
+  <meta property="og:title" content="Lion Plumbing Med — Hospital-Grade Plumbing">
+  <meta property="og:description" content="Specialized plumbing and medical gas services for hospitals and healthcare facilities across South Florida.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lionplumbingmed.com/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+       ============================================================ */
+    :root {
+      --navy:         #0C1E35;
+      --navy-mid:     #16304F;
+      --navy-light:   #1F4068;
+      --accent:       #C94B2A;
+      --accent-hover: #A83B1E;
+      --surface:      #F5F4F1;
+      --surface-alt:  #ECEAE6;
+      --white:        #FFFFFF;
+      --text:         #1C1E21;
+      --text-muted:   #6B6E73;
+      --text-on-dark: rgba(245, 244, 241, 0.72);
+      --border:       rgba(12, 30, 53, 0.10);
+      --border-dark:  rgba(245, 244, 241, 0.09);
+
+      --shadow-sm:     0 2px 8px rgba(12, 30, 53, 0.08);
+      --shadow:        0 4px 24px rgba(12, 30, 53, 0.12);
+      --shadow-accent: 0 6px 24px rgba(201, 75, 42, 0.32);
+
+      --font:    'Outfit', system-ui, -apple-system, sans-serif;
+      --radius:  6px;
+      --radius-lg: 12px;
+      --ease:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+      --max-w:        1200px;
+      --section-y:    clamp(72px, 9vw, 120px);
+      --gutter:       clamp(20px, 5vw, 80px);
+    }
+
+    /* ============================================================
+       RESET
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 100%; }
+    body {
+      font-family: var(--font);
+      background: var(--surface);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    p, h1, h2, h3, h4 { margin: 0; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; padding: 0; }
+
+    /* ============================================================
+       GRAIN OVERLAY — breaks digital flatness
+       ============================================================ */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.028;
+      pointer-events: none;
+      z-index: 9000;
+    }
+
+    /* ============================================================
+       SKIP LINK
+       ============================================================ */
+    .skip-link {
+      position: absolute;
+      top: 0; left: 0;
+      background: var(--accent);
+      color: var(--white);
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transform: translateY(-100%);
+      transition: transform 200ms var(--ease);
+      z-index: 9999;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    /* ============================================================
+       CONTAINER
+       ============================================================ */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* ============================================================
+       SHARED TYPOGRAPHY
+       ============================================================ */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: clamp(28px, 3.2vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      line-height: 1.12;
+      color: var(--navy);
+      text-wrap: balance;
+    }
+    .section-body {
+      font-size: 16px;
+      line-height: 1.78;
+      color: var(--text-muted);
+      max-width: 54ch;
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.025em;
+      padding: 13px 26px;
+      border-radius: var(--radius);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition:
+        background 220ms var(--ease),
+        color 220ms var(--ease),
+        border-color 220ms var(--ease),
+        transform 140ms var(--ease),
+        box-shadow 220ms var(--ease);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .btn:active { transform: scale(0.97) translateY(1px); }
+
+    .btn--primary {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+    .btn--primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-accent);
+    }
+
+    .btn--ghost-dark {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(245, 244, 241, 0.35);
+    }
+    .btn--ghost-dark:hover {
+      border-color: rgba(245, 244, 241, 0.8);
+      background: rgba(245, 244, 241, 0.07);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--navy);
+      border-color: rgba(12, 30, 53, 0.25);
+    }
+    .btn--outline:hover {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      transition:
+        background 320ms var(--ease),
+        border-color 320ms var(--ease),
+        backdrop-filter 320ms var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: rgba(12, 30, 53, 0.96);
+      border-color: rgba(245, 244, 241, 0.07);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      gap: 24px;
+    }
+    .nav__logo {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .nav__logo-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .nav__logo-name em {
+      color: var(--accent);
+      font-style: normal;
+    }
+    .nav__logo-sub {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245, 244, 241, 0.45);
+      line-height: 1;
+    }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex: 1;
+      justify-content: center;
+    }
+    .nav__link {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: rgba(245, 244, 241, 0.75);
+      transition: color 200ms var(--ease);
+      padding: 4px 0;
+    }
+    .nav__link:hover { color: var(--white); }
+    .nav__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+    .nav__cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 20px;
+      background: var(--accent);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border-radius: var(--radius);
+      transition:
+        background 200ms var(--ease),
+        transform 150ms var(--ease),
+        box-shadow 200ms var(--ease);
+    }
+    .nav__cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-accent);
+    }
+    .nav__cta:active { transform: scale(0.97); }
+    .nav__cta:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; border-radius: var(--radius); }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: clamp(56px, 7vw, 88px);
+      overflow: hidden;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://picsum.photos/seed/miamihospitalbuilding/1920/1080');
+      background-size: cover;
+      background-position: center 35%;
+      z-index: 0;
+    }
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(105deg,
+          rgba(12, 30, 53, 0.94) 0%,
+          rgba(12, 30, 53, 0.80) 40%,
+          rgba(12, 30, 53, 0.28) 100%
+        );
+      z-index: 1;
+    }
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 22px;
+    }
+    .hero__eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .hero__headline {
+      font-size: clamp(40px, 5.8vw, 76px);
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      max-width: 13ch;
+      margin-bottom: 22px;
+      text-wrap: balance;
+    }
+    .hero__sub {
+      font-size: clamp(15px, 1.5vw, 18px);
+      font-weight: 400;
+      line-height: 1.72;
+      color: var(--text-on-dark);
+      max-width: 50ch;
+      margin-bottom: 36px;
+    }
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+    .hero__trust {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 3vw, 40px);
+      padding-top: 28px;
+      border-top: 1px solid rgba(245, 244, 241, 0.13);
+      flex-wrap: wrap;
+    }
+    .hero__trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(245, 244, 241, 0.6);
+    }
+    .hero__trust-item svg { color: var(--accent); flex-shrink: 0; }
+
+    /* ============================================================
+       ABOUT
+       ============================================================ */
+    .section-about {
+      padding: var(--section-y) 0;
+      background: var(--white);
+    }
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(40px, 6vw, 96px);
+      align-items: center;
+    }
+    .about__image-col {
+      position: relative;
+    }
+    .about__image {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      display: block;
+    }
+    .about__badge {
+      position: absolute;
+      bottom: -28px;
+      right: -28px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 24px 30px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .about__badge-number {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .about__badge-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245, 244, 241, 0.5);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .about__content { padding-right: 8px; }
+    .about__body { margin-bottom: 28px; }
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 36px;
+    }
+    .checklist__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .checklist__dot {
+      width: 20px;
+      height: 20px;
+      background: rgba(201, 75, 42, 0.10);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       VALUE PROPS — dark band
+       ============================================================ */
+    .section-values {
+      padding: var(--section-y) 0;
+      background: var(--navy);
+    }
+    .values__header {
+      text-align: center;
+      margin-bottom: clamp(44px, 5vw, 68px);
+    }
+    .values__header .section-title { color: var(--white); }
+    .values__header .eyebrow { color: var(--accent); }
+    .values__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(245, 244, 241, 0.06);
+    }
+    .value-card {
+      background: var(--navy);
+      padding: 40px 32px;
+      transition: background 240ms var(--ease);
+    }
+    .value-card:hover { background: var(--navy-mid); }
+    .value-card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius);
+      background: rgba(201, 75, 42, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .value-card__title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .value-card__body {
+      font-size: 14px;
+      line-height: 1.68;
+      color: rgba(245, 244, 241, 0.50);
+    }
+
+    /* ============================================================
+       SERVICES
+       ============================================================ */
+    .section-services {
+      padding: var(--section-y) 0;
+      background: var(--surface);
+    }
+    .services__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: clamp(40px, 5vw, 60px);
+    }
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(12, 30, 53, 0.08);
+    }
+    .service-card {
+      background: var(--white);
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 240ms var(--ease);
+    }
+    /* Accent left edge on hover */
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--accent);
+      transition: height 320ms var(--ease);
+    }
+    .service-card:hover::before { height: 100%; }
+    .service-card:hover { box-shadow: 0 8px 40px rgba(12, 30, 53, 0.10); }
+    .service-card__num {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .service-card__title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--navy);
+    }
+    .service-card__body {
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .service-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      transition: gap 200ms var(--ease);
+    }
+    .service-card:hover .service-card__link { gap: 10px; }
+    .service-card__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    /* ============================================================
+       SERVICE AREAS
+       ============================================================ */
+    .section-areas {
+      padding: var(--section-y) 0;
+      background: var(--white);
+    }
+    .areas__grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: center;
+    }
+    .areas__body { margin-bottom: 28px; }
+    .areas__table {
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+    .areas__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .areas__tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 3px 10px;
+      border-radius: 3px;
+    }
+    .areas__map-col {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      aspect-ratio: 5 / 4;
+      overflow: hidden;
+    }
+    .areas__map-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.6);
+      display: block;
+    }
+
+    /* ============================================================
+       CLIENTS
+       ============================================================ */
+    .section-clients {
+      padding: var(--section-y) 0;
+      background: var(--surface);
+    }
+    .clients__header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .clients__header .eyebrow { justify-content: center; }
+    .clients__header .section-title { text-align: center; }
+    .clients__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .client-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 24px 28px;
+      border-radius: var(--radius);
+      transition:
+        border-color 200ms var(--ease),
+        box-shadow 200ms var(--ease),
+        transform 200ms var(--ease);
+    }
+    .client-card:hover {
+      border-color: rgba(201, 75, 42, 0.28);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+    .client-card__type {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 7px;
+    }
+    .client-card__name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.4;
+      transition: color 200ms var(--ease);
+    }
+    .client-card:hover .client-card__name { color: var(--navy); }
+
+    /* ============================================================
+       CTA BAND
+       ============================================================ */
+    .section-cta {
+      padding: var(--section-y) 0;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Radial glow — breaks flat dark */
+    .section-cta::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -8%;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 75, 42, 0.13) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .cta__inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .cta__headline {
+      font-size: clamp(26px, 3vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 10px;
+      text-wrap: balance;
+    }
+    .cta__sub {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(245, 244, 241, 0.55);
+    }
+    .cta__right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .cta__phone {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+      transition: color 200ms var(--ease);
+    }
+    .cta__phone:hover { color: rgba(245, 244, 241, 0.8); }
+    .cta__phone svg { color: var(--accent); flex-shrink: 0; }
+    .cta__avail {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245, 244, 241, 0.35);
+    }
+    .cta__btns {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      background: #08141F;
+      padding: 60px 0 32px;
+    }
+    .footer__top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border-dark);
+      margin-bottom: 28px;
+    }
+    .footer__brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .footer__brand-name em { color: var(--accent); font-style: normal; }
+    .footer__tagline {
+      font-size: 13px;
+      line-height: 1.68;
+      color: rgba(245, 244, 241, 0.40);
+      max-width: 32ch;
+      margin-bottom: 22px;
+    }
+    .footer__social {
+      display: flex;
+      gap: 10px;
+    }
+    .footer__social-link {
+      width: 36px;
+      height: 36px;
+      background: rgba(245, 244, 241, 0.07);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(245, 244, 241, 0.45);
+      transition: background 200ms var(--ease), color 200ms var(--ease);
+    }
+    .footer__social-link:hover { background: var(--accent); color: var(--white); }
+    .footer__social-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .footer__col-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245, 244, 241, 0.28);
+      margin-bottom: 18px;
+    }
+    .footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer__link {
+      font-size: 14px;
+      color: rgba(245, 244, 241, 0.50);
+      transition: color 200ms var(--ease);
+    }
+    .footer__link:hover { color: var(--white); }
+    .footer__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    .footer__contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: rgba(245, 244, 241, 0.50);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .footer__contact-row svg { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+    .footer__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer__copy {
+      font-size: 12px;
+      color: rgba(245, 244, 241, 0.25);
+    }
+    .footer__legal {
+      display: flex;
+      gap: 20px;
+    }
+    .footer__legal-link {
+      font-size: 12px;
+      color: rgba(245, 244, 241, 0.25);
+      transition: color 200ms var(--ease);
+    }
+    .footer__legal-link:hover { color: rgba(245, 244, 241, 0.6); }
+
+    /* ============================================================
+       SCROLL REVEAL
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 580ms var(--ease), transform 580ms var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 80ms; }
+    .reveal-d2 { transition-delay: 160ms; }
+    .reveal-d3 { transition-delay: 240ms; }
+    .reveal-d4 { transition-delay: 320ms; }
+    .reveal-d5 { transition-delay: 400ms; }
+
+    /* ============================================================
+       FOCUS GLOBAL
+       ============================================================ */
+    *:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 960px) {
+      .nav__links { display: none; }
+      .about__grid { grid-template-columns: 1fr; }
+      .about__image-col { max-width: 480px; }
+      .about__badge { bottom: -16px; right: 16px; }
+      .values__grid { grid-template-columns: repeat(2, 1fr); }
+      .services__grid { grid-template-columns: repeat(2, 1fr); }
+      .areas__grid { grid-template-columns: 1fr; }
+      .areas__map-col { order: -1; }
+      .clients__grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .values__grid { grid-template-columns: 1fr; }
+      .services__grid { grid-template-columns: 1fr; }
+      .clients__grid { grid-template-columns: 1fr; }
+      .services__header { flex-direction: column; align-items: flex-start; }
+      .cta__inner { flex-direction: column; }
+      .cta__right { align-items: flex-start; }
+      .footer__top { grid-template-columns: 1fr; }
+      .footer__bottom { flex-direction: column; align-items: flex-start; }
+      .hero__actions { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<header class="nav" id="nav" role="banner">
+  <div class="nav__inner">
+
+    <a href="https://lionplumbingmed.com/" class="nav__logo" aria-label="Lion Plumbing Med — home">
+      <span class="nav__logo-name">LION <em>PLUMBING</em> MED</span>
+      <span class="nav__logo-sub">Hospital-grade specialists</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about"    class="nav__link">About</a>
+      <a href="#services" class="nav__link">Services</a>
+      <a href="#areas"    class="nav__link">Service areas</a>
+      <a href="https://lionplumbingmed.com/projects" class="nav__link">Projects</a>
+      <a href="#contact"  class="nav__link">Contact</a>
+    </nav>
+
+    <a href="tel:3056153399" class="nav__cta" aria-label="Call 305-615-3399">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1 19.79 19.79 0 0 1 1.62 4.43 2 2 0 0 1 3.61 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      305.615.3399
+    </a>
+
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<main id="main">
+<section class="hero" aria-label="Hero">
+  <div class="hero__bg" role="presentation"></div>
+  <div class="hero__overlay" role="presentation"></div>
+  <div class="hero__content container">
+    <p class="hero__eyebrow">South Florida's healthcare plumbing specialists</p>
+    <h1 class="hero__headline">Hospital-grade plumbing. On call 24/7.</h1>
+    <p class="hero__sub">Specialized plumbing and medical gas services for hospitals and healthcare facilities across Miami-Dade, Broward, and Palm Beach counties — led by licensed Master Plumber Alfredo Lopez.</p>
+    <div class="hero__actions">
+      <a href="#contact" class="btn btn--primary">Request a free estimate</a>
+      <a href="#services" class="btn btn--ghost-dark">Explore services</a>
+    </div>
+    <div class="hero__trust">
+      <div class="hero__trust-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        ICRA certified
+      </div>
+      <div class="hero__trust-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        16+ years experience
+      </div>
+      <div class="hero__trust-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Master plumber licensed
+      </div>
+      <div class="hero__trust-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1 19.79 19.79 0 0 1 1.62 4.43 2 2 0 0 1 3.61 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Medical gas certified
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="section-about" id="about">
+  <div class="container">
+    <div class="about__grid">
+
+      <div class="about__image-col reveal">
+        <img
+          class="about__image"
+          src="https://picsum.photos/seed/hospitaltrades/600/750"
+          alt="Lion Plumbing Med crew installing medical plumbing systems at a South Florida hospital"
+          loading="lazy"
+          width="600" height="750"
+        >
+        <div class="about__badge">
+          <div class="about__badge-number">16+</div>
+          <div class="about__badge-label">Years hospital<br>plumbing experience</div>
+        </div>
+      </div>
+
+      <div class="about__content">
+        <p class="eyebrow reveal">Who we are</p>
+        <h2 class="section-title reveal reveal-d1">Built for healthcare. Trusted by hospitals.</h2>
+        <p class="section-body about__body reveal reveal-d2">Founded by Master Plumber Alfredo Lopez, Lion Plumbing Med delivers hospital-specific plumbing standards that general contractors don't provide. We're certified in Medical Gas, ICRA infection-control protocols, and hospital-grade piping — from excavation through commissioning.</p>
+        <ul class="checklist reveal reveal-d3">
+          <li class="checklist__item">
+            <span class="checklist__dot" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            16+ years specialized in healthcare facilities
+          </li>
+          <li class="checklist__item">
+            <span class="checklist__dot" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            24/7 emergency response capability
+          </li>
+          <li class="checklist__item">
+            <span class="checklist__dot" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            ICRA certified for infection control
+          </li>
+          <li class="checklist__item">
+            <span class="checklist__dot" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Master plumber with medical gas licensing
+          </li>
+          <li class="checklist__item">
+            <span class="checklist__dot" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Comprehensive project management
+          </li>
+        </ul>
+        <a href="https://lionplumbingmed.com/about" class="btn btn--primary reveal reveal-d4">Learn more about us</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VALUE PROPS — dark band
+     ============================================================ -->
+<section class="section-values">
+  <div class="container">
+    <div class="values__header">
+      <p class="eyebrow reveal" style="display:flex;justify-content:center;">Why Lion Plumbing Med</p>
+      <h2 class="section-title reveal reveal-d1">What makes us different</h2>
+    </div>
+    <div class="values__grid reveal reveal-d2">
+      <div class="value-card">
+        <div class="value-card__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 class="value-card__title">Zero downtime</h3>
+        <p class="value-card__body">Surgical scheduling around active operations. Hospitals can't shut down — we plan so yours keeps running.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="value-card__title">Compliance first</h3>
+        <p class="value-card__body">Every installation meets NFPA 99, Joint Commission, and AAAHC standards. No shortcuts after the fact.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <h3 class="value-card__title">Clean construction</h3>
+        <p class="value-card__body">ICRA-compliant containment throughout. Patient safety during construction is as important as during operation.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3 class="value-card__title">Scalable expertise</h3>
+        <p class="value-card__body">From a single OR renovation to a full hospital build-out. Crews sized and certified to match your scope.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section class="section-services" id="services">
+  <div class="container">
+    <div class="services__header">
+      <div>
+        <p class="eyebrow reveal">What we do</p>
+        <h2 class="section-title reveal reveal-d1">Hospital plumbing services</h2>
+      </div>
+      <a href="https://lionplumbingmed.com/services" class="btn btn--primary reveal reveal-d2" style="flex-shrink:0;">All services</a>
+    </div>
+    <div class="services__grid">
+      <article class="service-card reveal">
+        <span class="service-card__num">01</span>
+        <h3 class="service-card__title">Medical gas systems</h3>
+        <p class="service-card__body">Design, installation, and testing of oxygen, nitrous oxide, medical air, and vacuum systems to NFPA 99 standards.</p>
+        <a href="https://lionplumbingmed.com/services" class="service-card__link">
+          Learn more
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+      <article class="service-card reveal reveal-d1">
+        <span class="service-card__num">02</span>
+        <h3 class="service-card__title">Fusion piping</h3>
+        <p class="service-card__body">Polypropylene and HDPE fusion systems for pharmaceutical, laboratory, and high-purity water applications.</p>
+        <a href="https://lionplumbingmed.com/services" class="service-card__link">
+          Learn more
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+      <article class="service-card reveal reveal-d2">
+        <span class="service-card__num">03</span>
+        <h3 class="service-card__title">New construction &amp; renovations</h3>
+        <p class="service-card__body">Ground-up hospital builds and active-floor renovations, coordinated around GC timelines and infection-control requirements.</p>
+        <a href="https://lionplumbingmed.com/services" class="service-card__link">
+          Learn more
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+      <article class="service-card reveal reveal-d1">
+        <span class="service-card__num">04</span>
+        <h3 class="service-card__title">Surgical &amp; critical care</h3>
+        <p class="service-card__body">Plumbing systems for operating rooms, ICUs, sterile processing departments, and other critical-care environments.</p>
+        <a href="https://lionplumbingmed.com/services" class="service-card__link">
+          Learn more
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+      <article class="service-card reveal reveal-d2">
+        <span class="service-card__num">05</span>
+        <h3 class="service-card__title">Emergency &amp; rapid response</h3>
+        <p class="service-card__body">24/7 on-call coverage for burst lines, gas system failures, and plumbing emergencies that can't wait until morning.</p>
+        <a href="https://lionplumbingmed.com/services" class="service-card__link">
+          Learn more
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+      <article class="service-card reveal reveal-d3">
+        <span class="service-card__num">06</span>
+        <h3 class="service-card__title">Safety &amp; sterilization</h3>
+        <p class="service-card__body">Eyewash stations, emergency showers, scrub sinks, and sterilizer utility connections for clinical and lab spaces.</p>
+        <a href="https://lionplumbingmed.com/services" class="service-card__link">
+          Learn more
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICE AREAS
+     ============================================================ -->
+<section class="section-areas" id="areas">
+  <div class="container">
+    <div class="areas__grid">
+
+      <div class="areas__content reveal">
+        <p class="eyebrow">Where we work</p>
+        <h2 class="section-title">Serving three South Florida counties</h2>
+        <p class="section-body areas__body">From Miami to Palm Beach, we provide specialized plumbing services to hospitals and medical facilities across South Florida's three major counties.</p>
+        <div class="areas__table">
+          <div class="areas__row">
+            Miami-Dade County
+            <span class="areas__tag">Principal market</span>
+          </div>
+          <div class="areas__row">
+            Broward County
+            <span class="areas__tag">Active</span>
+          </div>
+          <div class="areas__row">
+            Palm Beach County
+            <span class="areas__tag">Active</span>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn--primary">Get a project estimate</a>
+      </div>
+
+      <div class="areas__map-col reveal reveal-d2">
+        <img
+          src="https://picsum.photos/seed/floridacoast/800/640"
+          alt="Map of South Florida service area covering Miami-Dade, Broward, and Palm Beach counties"
+          loading="lazy"
+          width="800" height="640"
+        >
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CLIENTS
+     ============================================================ -->
+<section class="section-clients">
+  <div class="container">
+    <div class="clients__header">
+      <p class="eyebrow reveal">Trusted by</p>
+      <h2 class="section-title reveal reveal-d1">Healthcare facilities we've served</h2>
+    </div>
+    <div class="clients__grid">
+      <div class="client-card reveal">
+        <span class="client-card__type">Hospital network</span>
+        <span class="client-card__name">Mount Sinai Medical Center</span>
+      </div>
+      <div class="client-card reveal reveal-d1">
+        <span class="client-card__type">Hospital network</span>
+        <span class="client-card__name">Mount Sinai West</span>
+      </div>
+      <div class="client-card reveal reveal-d2">
+        <span class="client-card__type">Regional hospital</span>
+        <span class="client-card__name">Kendall Regional Memorial Hospital</span>
+      </div>
+      <div class="client-card reveal reveal-d1">
+        <span class="client-card__type">National health system</span>
+        <span class="client-card__name">HCA Florida</span>
+      </div>
+      <div class="client-card reveal reveal-d2">
+        <span class="client-card__type">Ambulatory surgery</span>
+        <span class="client-card__name">Bayside Ambulatory Surgery Center</span>
+      </div>
+      <div class="client-card reveal reveal-d3">
+        <span class="client-card__type">And more</span>
+        <span class="client-card__name">Additional South Florida healthcare facilities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
+<section class="section-cta" id="contact">
+  <div class="container">
+    <div class="cta__inner">
+      <div class="reveal">
+        <h2 class="cta__headline">Ready to start your project?</h2>
+        <p class="cta__sub">Whether it's an emergency repair or a planned installation — we respond fast and we do it right.</p>
+      </div>
+      <div class="cta__right reveal reveal-d2">
+        <a href="tel:3056153399" class="cta__phone">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1 19.79 19.79 0 0 1 1.62 4.43 2 2 0 0 1 3.61 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          305.615.3399
+        </a>
+        <p class="cta__avail">Available 24/7 · 365 days a year</p>
+        <div class="cta__btns">
+          <a href="mailto:info@lionplumbingmed.com" class="btn btn--ghost-dark">Email us</a>
+          <a href="https://lionplumbingmed.com/contact" class="btn btn--primary">Free estimate</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+
+      <div>
+        <div class="footer__brand-name">LION <em>PLUMBING</em> MED</div>
+        <p class="footer__tagline">South Florida's premier hospital plumbing specialists. 16+ years of licensed medical-facility experience across Miami-Dade, Broward, and Palm Beach.</p>
+        <div class="footer__social">
+          <a href="https://facebook.com/lionplumbingmed" class="footer__social-link" aria-label="Facebook">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://instagram.com/lionplumbingmed" class="footer__social-link" aria-label="Instagram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://linkedin.com/company/lionplumbingmed" class="footer__social-link" aria-label="LinkedIn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://youtube.com/@lionplumbingmed" class="footer__social-link" aria-label="YouTube">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon fill="#08141F" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Navigation</p>
+        <ul class="footer__links">
+          <li><a href="#about"    class="footer__link">About us</a></li>
+          <li><a href="#services" class="footer__link">Services</a></li>
+          <li><a href="https://lionplumbingmed.com/projects" class="footer__link">Projects</a></li>
+          <li><a href="https://lionplumbingmed.com/about/#community" class="footer__link">Community involvement</a></li>
+          <li><a href="#contact"  class="footer__link">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__col-title">Contact</p>
+        <div class="footer__contact-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1 19.79 19.79 0 0 1 1.62 4.43 2 2 0 0 1 3.61 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:3056153399" class="footer__link" style="color:inherit;">305.615.3399</a>
+        </div>
+        <div class="footer__contact-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:info@lionplumbingmed.com" class="footer__link" style="color:inherit;">info@lionplumbingmed.com</a>
+        </div>
+        <div class="footer__contact-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>2000 S Dixie Hwy #1055<br>Miami, FL 33133</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; 2024 Lion Plumbing Med. All rights reserved.</p>
+      <div class="footer__legal">
+        <a href="/privacy-policy" class="footer__legal-link">Privacy policy</a>
+        <a href="/terms" class="footer__legal-link">Terms of service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav: apply scrolled class once page scrolls
+  (function() {
+    var nav = document.getElementById('nav');
+    function update() { nav.classList.toggle('scrolled', window.scrollY > 56); }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  })();
+
+  // Scroll reveal via IntersectionObserver
+  (function() {
+    var els = document.querySelectorAll('.reveal');
+    if (!window.IntersectionObserver) {
+      els.forEach(function(el) { el.classList.add('visible'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+    els.forEach(function(el) { obs.observe(el); });
+  })();
+</script>
+</body>
+</html>
